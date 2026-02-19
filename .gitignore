@@ -1,0 +1,11 @@
+node_modules/
+electron/dist/
+scripts/dist/
+app-resources/next-app/
+dist/
+sample-app/node_modules/
+sample-app/.next/
+sample-app/data/
+*.db
+*.sqlite
+.env.local

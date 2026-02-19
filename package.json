@@ -1,0 +1,39 @@
+{
+  "name": "next-electron",
+  "version": "1.0.0",
+  "description": "Package Next.js apps as Electron desktop applications",
+  "homepage": "https://github.com/your-org/next-electron",
+  "author": {
+    "name": "Next Electron",
+    "email": "info@example.com"
+  },
+  "main": "electron/dist/main.js",
+  "scripts": {
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "start": "electron .",
+    "dev": "npm run build:electron && electron .",
+    "package": "npm run build:electron && electron-builder --linux --mac --win",
+    "package:linux": "npm run build:electron && electron-builder --linux",
+    "package:mac": "npm run build:electron && electron-builder --mac",
+    "package:win": "npm run build:electron && electron-builder --win",
+    "create-package": "ts-node --project tsconfig.scripts.json scripts/create-package.ts",
+    "postinstall": "electron-builder install-app-deps",
+    "sample-app:install": "cd sample-app && npm install",
+    "sample-app:dev": "cd sample-app && npm run dev",
+    "sample-app:build": "cd sample-app && npm run build"
+  },
+  "keywords": ["electron", "nextjs", "sqlite", "desktop"],
+  "license": "MIT",
+  "devDependencies": {
+    "@electron/rebuild": "^3.7.1",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.1",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0"
+  }
+}

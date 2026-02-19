@@ -1,0 +1,68 @@
+appId: com.nextelectron.app
+productName: Next.js App
+
+directories:
+  output: dist
+  buildResources: build
+
+# Files to include in the app
+files:
+  - electron/dist/**/*
+  - package.json
+
+# Bundle the Next.js standalone app as an extra resource
+# This gets placed at process.resourcesPath/next-app in the packaged app
+extraResources:
+  - from: app-resources/next-app
+    to: next-app
+    filter:
+      - "**/*"
+      - "!**/*.map"
+
+# macOS - Apple Silicon (M1+)
+mac:
+  target:
+    - target: dmg
+      arch:
+        - arm64
+    - target: zip
+      arch:
+        - arm64
+  category: public.app-category.productivity
+  hardenedRuntime: true
+  gatekeeperAssess: false
+
+# Linux - x86_64 and ARM64
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+        - arm64
+    - target: deb
+      arch:
+        - x64
+        - arm64
+  category: Utility
+  maintainer: Next Electron
+
+# Windows - x64
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  publisherName: Next Electron
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+
+# Rebuild native modules (e.g. better-sqlite3) for Electron's Node.js
+npmRebuild: true
+buildDependenciesFromSource: false
